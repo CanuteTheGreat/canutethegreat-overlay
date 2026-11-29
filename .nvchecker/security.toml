@@ -50,6 +50,3 @@ none = "vendor binary; Anthropic publishes no machine-readable advisory feed for
 
 ["net-misc/etphonehome-bin"]
 github = "CanuteTheGreat/etphonehome"
-
-["net-im/element-desktop-bin"]
-github = "element-hq/element-web"
