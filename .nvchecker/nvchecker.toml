@@ -232,3 +232,11 @@ suite = "stable"
 repo = "main"
 pkg = "claude-desktop"
 arch = "amd64"
+
+["net-im/element-desktop-bin"]
+source = "apt"
+mirror = "https://packages.element.io/debian"  # no trailing slash
+suite = "default"
+repo = "main"
+pkg = "element-desktop"
+arch = "amd64"

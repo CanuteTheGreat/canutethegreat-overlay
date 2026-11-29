@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>canutethegreat@gmail.com</email>
+		<name>Ronald Farrer</name>
+	</maintainer>
+	<longdescription lang="en">
+		Element Desktop (Matrix client, Electron), repackaged from Element's official apt repository .deb.
+		Unofficial Gentoo packaging; not affiliated with Element. Unlike ::guru net-im/element-desktop
+		(a yarn/network source build) this installs the prebuilt binary, so a binhost can carry it.
+	</longdescription>
+</pkgmetadata>
