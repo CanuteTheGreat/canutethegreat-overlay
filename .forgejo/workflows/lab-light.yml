@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   lint-light:
-    runs-on: lab-light
+    runs-on: colo-light-x86_64
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
