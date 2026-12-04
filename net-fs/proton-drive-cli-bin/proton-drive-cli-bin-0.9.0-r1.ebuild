@@ -18,7 +18,12 @@ KEYWORDS="-* ~amd64 ~arm64"
 # stripping corrupts Bun's appended JS payload
 RESTRICT="bindist mirror strip"
 
-RDEPEND="sys-libs/glibc"
+# the login keychain is reached by dlopen("libsecret-1.so.0") (Secret Service);
+# without it the CLI only works with PROTON_DRIVE_CREDENTIALS_STORE=pass
+RDEPEND="
+	app-crypt/libsecret
+	sys-libs/glibc
+"
 
 QA_PREBUILT="usr/bin/proton-drive"
 
@@ -28,4 +33,11 @@ src_unpack() {
 
 src_install() {
 	newbin "${DISTDIR}/${P}-${ARCH}" proton-drive
+}
+
+pkg_postinst() {
+	elog "Sign in with: proton-drive auth login"
+	elog "The session is kept in the desktop keyring (Secret Service via libsecret)."
+	elog "To use pass(1) instead, set PROTON_DRIVE_CREDENTIALS_STORE=pass."
+	elog "The CLI has no sync engine; it uploads/downloads when run."
 }
