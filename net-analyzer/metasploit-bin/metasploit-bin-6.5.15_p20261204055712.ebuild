@@ -5,9 +5,9 @@ EAPI=8
 
 inherit unpacker
 
-# PV 6.5.14_p20261126161710 = omnibus package 6.5.14~20261126161710.git.5.d79fc64~1rapid7-1
+# PV 6.5.15_p20261204055712 = omnibus package 6.5.15~20261204055712~1rapid7-1
 # (MY_GIT = the git suffix of the vendor version; update it with each bump)
-MY_GIT=".git.5.d79fc64"
+MY_GIT=""
 MY_PV="${PV%%_p*}"
 MY_BUILD="${PV##*_p}"
 MY_DEB="metasploit-framework_${MY_PV}~${MY_BUILD}${MY_GIT}~1rapid7-1_amd64.deb"
