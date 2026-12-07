@@ -5,7 +5,7 @@ EAPI=8
 
 inherit unpacker
 
-# PV 6.5.15_p20261204055712 = omnibus package 6.5.15~20261204055712~1rapid7-1
+# PV 6.5.15_p20261206055658 = omnibus package 6.5.15~20261204055712~1rapid7-1
 # (MY_GIT = the git suffix of the vendor version; update it with each bump)
 MY_GIT=""
 MY_PV="${PV%%_p*}"
