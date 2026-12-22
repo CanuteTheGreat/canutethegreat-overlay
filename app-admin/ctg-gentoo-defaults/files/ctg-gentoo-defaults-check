@@ -1,0 +1,26 @@
+#!/bin/sh
+# ctg-gentoo-defaults-check: read-only. Prints one MISSING line per deviation from app-admin/ctg-gentoo-defaults, else "ok".
+# Exit 0 = compliant, 1 = deviations. Honours the package's USE flags (neovim, portscan).
+rc=0
+miss() { echo "MISSING $*"; rc=1; }
+pkgdir=$(ls -d /var/db/pkg/app-admin/ctg-gentoo-defaults-[0-9]* 2>/dev/null | tail -n 1)
+useflag() { [ -n "$pkgdir" ] && tr ' ' '\n' < "$pkgdir/USE" | grep -qx "$1"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+[ -n "$pkgdir" ] || miss "package app-admin/ctg-gentoo-defaults"
+have vim || miss "vim"
+have eix || miss "eix"
+have equery || miss "gentoolkit (equery)"
+if [ -z "$pkgdir" ] || useflag neovim; then have nvim || miss "neovim (nvim)"; fi
+if [ -z "$pkgdir" ] || useflag portscan; then have nmap || miss "nmap"; have rustscan || miss "rustscan"; fi
+have nano && miss "nano is present (must be absent)"
+ls -d /var/db/pkg/app-editors/nano-[0-9]* >/dev/null 2>&1 && miss "package app-editors/nano installed"
+grep -rqs '^app-editors/nano' /etc/portage/package.mask || miss "nano not masked in /etc/portage/package.mask"
+env=$(sh -c '. /etc/profile >/dev/null 2>&1; echo "${EDITOR:-unset} ${VISUAL:-unset}"' 2>/dev/null)
+case "$env" in *vim*" "*vim*) ;; *) miss "EDITOR/VISUAL not vim (got: $env)";; esac
+[ -r /etc/ctg-gentoo-defaults.conf ] && . /etc/ctg-gentoo-defaults.conf
+for u in $(getent passwd 1000 | cut -d: -f1) ${CTG_ADMIN_USERS:-}; do
+  id -u "$u" >/dev/null 2>&1 || continue
+  id -nG "$u" | tr ' ' '\n' | grep -qx portage || miss "user $u not in group portage"
+done
+[ $rc = 0 ] && echo ok
+exit $rc

@@ -18,6 +18,7 @@ packages carry `RESTRICT="bindist mirror"` and an honest `LICENSE`. Everything i
 
 | Package | Version | Notes |
 |---|---|---|
+| `app-admin/ctg-gentoo-defaults` | 1.0 | Defaults for every Gentoo-based system: vim, neovim, eix, gentoolkit, nmap + rustscan (USE `neovim`, `portscan`, both on), `EDITOR`/`VISUAL`=vim, uid-1000 user in group `portage`, nano blocked + masked; `ctg-gentoo-defaults-check` is a read-only verifier. A nano in `@world` needs `emerge --deselect app-editors/nano` first. rustscan is `~amd64` only in ::gentoo: `net-analyzer/rustscan ~amd64` (arm64: `**`) |
 | `app-misc/alienfx` | 2.4.3, 9999 | Alienware lighting; 9999 (git master, python >= 3.14) carries the `187c:0551` rule. The udev rules use `TAG+="uaccess"` (logged-in seat user, needs systemd-logind/elogind) instead of upstream's world-writable `MODE 666`; the sysfs `chmod 666` rule for the Alpha ASM100 is dropped |
 | `app-forensics/libewf` | 20260924 | libewf-experimental |
 | `games-util/geforcenow-electron` | 3.1.0 | |

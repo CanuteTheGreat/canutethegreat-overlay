@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>canutethegreat@gmail.com</email>
+		<name>Ronald Farrer</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription>
+		Meta package for the defaults every Gentoo-based system (host, VM, container, image) should have:
+		vim and neovim, eix, gentoolkit, nmap and rustscan, EDITOR/VISUAL set to vim, the uid-1000 admin user in the
+		portage group, and no nano (blocked, uninstalled and masked; vim satisfies virtual/editor).
+		Also installs ctg-gentoo-defaults-check, a read-only checker that prints one MISSING line per deviation.
+	</longdescription>
+	<use>
+		<flag name="neovim">Install app-editors/neovim (turn off on small embedded targets)</flag>
+		<flag name="portscan">Install net-analyzer/nmap together with net-analyzer/rustscan</flag>
+	</use>
+</pkgmetadata>
