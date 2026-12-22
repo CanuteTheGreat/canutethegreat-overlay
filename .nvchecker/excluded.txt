@@ -2,3 +2,4 @@
 acct-user/*   # account packages: no upstream
 acct-group/*  # account packages: no upstream
 net-vpn/proton-vpn  # metapackage (RDEPEND only); its members are tracked individually
+app-admin/ctg-gentoo-defaults  # metapackage (RDEPEND + config files only); no upstream, its members are ::gentoo packages
