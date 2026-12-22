@@ -2,3 +2,4 @@
 media-video/davinci-resolve*:MissingManifest  # fetch-restricted proprietary archive: no public URL (Blackmagic registration form), Manifest is created by the user
 net-vpn/cloudflared:MasterPackageClobbered  # deliberate: ::gentoo lags upstream (2026.10.4 vs 2026.11.0) and a cloudflared tunnel must not be older than upstream; drop this overlay copy + this line once ::gentoo catches up
 net-misc/onedrive:MasterPackageClobbered  # deliberate: ::gentoo lags upstream (2.5.10 vs 2.5.12); 2.5.11+ has the loopback OAuth listener Microsoft now requires (nativeclient page is broken); drop this overlay copy + this line once ::gentoo has >=2.5.12
+app-admin/ctg-gentoo-defaults:BannedEapiCommand  # deliberate: pkg_postinst runs gpasswd -a to put the admin user (uid 1000 + CTG_ADMIN_USERS) in group portage; pkgcheck bans gpasswd as non-portable, but this overlay package exists to configure the system
