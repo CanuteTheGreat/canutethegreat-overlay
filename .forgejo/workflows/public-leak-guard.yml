@@ -4,6 +4,9 @@ name: public-leak-guard
 on:
   push:
   pull_request:
+permissions:
+  contents: read
+
 jobs:
   leaks:
     runs-on: linux-any

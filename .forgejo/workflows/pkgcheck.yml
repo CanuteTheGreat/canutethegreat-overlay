@@ -5,6 +5,9 @@ on:
     paths: ["**/*.ebuild", "**/Manifest", "**/metadata.xml", "profiles/**", "metadata/**", ".ci/**", ".forgejo/workflows/pkgcheck.yml"]
   pull_request: {}
   workflow_dispatch: {}
+permissions:
+  contents: read
+
 jobs:
   pkgcheck:
     runs-on: linux-cross-x86_64

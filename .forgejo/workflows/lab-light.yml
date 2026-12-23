@@ -14,6 +14,9 @@ concurrency:
   group: "replace:${{ github.workflow }}@${{ github.ref }}"
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   lint-light:
     runs-on: colo-light-x86_64

@@ -5,6 +5,9 @@ on:
   push:
     branches: [master]
     paths: ['**/*.ebuild', '**/Manifest', '**/files/**']
+permissions:
+  contents: read
+
 jobs:
   notify:
     runs-on: colo-light-x86_64
