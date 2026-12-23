@@ -1,0 +1,32 @@
+# PRIVILEGES
+
+Least privilege is the default here. Anything that runs as root, keeps broad
+capabilities or a broad token must be named below, with the reason and what
+limits it. CI (`ci/privgate.py`, workflow `privgate`) refuses a new or changed
+unit, init script, ebuild, Dockerfile, compose file, sudo rule or workflow token
+that is not named.
+
+Line format (fields separated by `|`):
+
+    - path-or-glob | justified | why it needs this | what limits it
+    - path-or-glob | open      | why it is like this today | owner or lane
+
+`justified` needs both a reason and a real limit. `open` is an existing gap, listed
+honestly, not approved; it never covers a file added later or a new kind of
+privilege on an existing file. Audit of 2026-12-22 (lane least-privilege-20261222).
+
+## Entries
+
+- .forgejo/workflows/update-check.yml | open | no top-level permissions: block (default token scope) (existing, not yet narrowed) | lane: least-privilege-20261222
+- app-admin/proton-pass-bin/proton-pass-bin-1.46.0.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- app-misc/claude-desktop-bin/claude-desktop-bin-19.39161.7.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- dev-python/proton-vpn-api-core-bin/files/proton-vpn-kill-switch-boot.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
+- games-util/geforcenow-electron/geforcenow-electron-3.1.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-analyzer/caido-bin/caido-bin-0.60.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-im/proton-meet-bin/proton-meet-bin-1.0.15.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-im/teams-for-linux/teams-for-linux-2.35.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-misc/etphonehome-bin/files/etphonehome.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-misc/etphonehome-bin/files/etphonehome.service | open | systemd service runs as root (no User=) (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-misc/xrdp/files/xrdp-sesman.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-misc/xrdp/files/xrdp.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
+- www-apps/forgejo/forgejo-17.0.4.ebuild | open | ebuild sets file capabilities (existing, not yet narrowed) | lane: least-privilege-20261222
