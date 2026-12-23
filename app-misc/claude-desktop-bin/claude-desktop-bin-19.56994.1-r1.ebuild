@@ -121,6 +121,12 @@ src_install() {
 		Exec=/usr/bin/gjs -m ${dest}/resources/gnome-search-provider/searchProvider.js
 	EOF
 
+	# Cowork only looks for the UEFI firmware at Debian's paths (CODE, and VARS next to it)
+	if use cowork && use amd64; then
+		dosym -r /usr/share/edk2/OvmfX64/OVMF_CODE.fd /usr/share/OVMF/OVMF_CODE.fd
+		dosym -r /usr/share/edk2/OvmfX64/OVMF_VARS.fd /usr/share/OVMF/OVMF_VARS.fd
+	fi
+
 	dodoc usr/share/doc/claude-desktop/copyright
 }
 
