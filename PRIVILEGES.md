@@ -29,4 +29,4 @@ privilege on an existing file. Audit of 2026-12-22 (lane least-privilege-2026122
 - net-misc/etphonehome-bin/files/etphonehome.service | open | systemd service runs as root (no User=) (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-misc/xrdp/files/xrdp-sesman.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-misc/xrdp/files/xrdp.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
-- www-apps/forgejo/forgejo-17.0.4.ebuild | open | ebuild sets file capabilities (existing, not yet narrowed) | lane: least-privilege-20261222
+- www-apps/forgejo/forgejo-17.0.5.ebuild | open | ebuild sets file capabilities (existing, not yet narrowed) | lane: least-privilege-20261222
