@@ -24,7 +24,7 @@ privilege on an existing file. Audit of 2026-12-22 (lane least-privilege-2026122
 - games-util/geforcenow-electron/geforcenow-electron-3.1.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-analyzer/caido-bin/caido-bin-0.60.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-im/proton-meet-bin/proton-meet-bin-1.0.15.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
-- net-im/teams-for-linux/teams-for-linux-2.35.1.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
+- net-im/teams-for-linux/teams-for-linux-2.36.0.ebuild | open | ebuild installs a setuid/setgid file (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-misc/etphonehome-bin/files/etphonehome.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-misc/etphonehome-bin/files/etphonehome.service | open | systemd service runs as root (no User=) (existing, not yet narrowed) | lane: least-privilege-20261222
 - net-misc/xrdp/files/xrdp-sesman.initd | open | OpenRC service runs as root (no command_user) (existing, not yet narrowed) | lane: least-privilege-20261222
