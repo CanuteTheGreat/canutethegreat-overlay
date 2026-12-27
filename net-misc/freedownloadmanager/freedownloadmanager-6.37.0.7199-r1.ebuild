@@ -74,6 +74,15 @@ src_install() {
 	dodir /opt
 	cp -a opt/freedownloadmanager "${ED}"/opt/ || die
 
+	# The bundled Qt SQL drivers for MySQL, ODBC, PostgreSQL, Oracle, Firebird and Mimer link client libraries of other packages that this package does
+	# not depend on (libmysqlclient, libodbc, libpq, ...). FDM stores its data in SQLite (libqsqlite.so, which stays). With the drivers in, Portage tracks
+	# those system libraries for FDM and, once their package drops or bumps one, preserves the old copy and offers an FDM rebuild that installs the same
+	# drivers again, for ever (sci-misc/comfyui, 2026-12-26). Qt skips a SQL driver it cannot load.
+	local drv
+	for drv in odbc mysql psql oci ibase mimer; do
+		rm -f "${ED}"/opt/freedownloadmanager/plugins/sqldrivers/libqsql${drv}.so || die
+	done
+
 	# Create symlink for main executable
 	dosym -r /opt/freedownloadmanager/fdm /usr/bin/fdm
 
