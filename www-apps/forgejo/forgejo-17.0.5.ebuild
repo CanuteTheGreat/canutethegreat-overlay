@@ -7,7 +7,13 @@ inherit fcaps go-module systemd tmpfiles flag-o-matic
 
 DESCRIPTION="A self-hosted lightweight software forge (built from the upstream source tarball)"
 HOMEPAGE="https://forgejo.org/ https://codeberg.org/forgejo/forgejo"
-SRC_URI="https://codeberg.org/forgejo/forgejo/releases/download/v${PV}/forgejo-src-${PV}.tar.gz -> ${P}.tar.gz"
+# The same release file is served by code.forgejo.org (Forgejo's own forge) and codeberg.org. codeberg.org answers 504 for a whole
+# fetch window now and then (CI run 65119: three tries in 105 s, and a later probe 6 of 6 over 5 minutes), so a user's emerge is
+# retried on the second host by Portage itself (BLAKE2B in the Manifest is identical for both: checked 2026-12-28).
+SRC_URI="
+	https://code.forgejo.org/forgejo/forgejo/releases/download/v${PV}/forgejo-src-${PV}.tar.gz -> ${P}.tar.gz
+	https://codeberg.org/forgejo/forgejo/releases/download/v${PV}/forgejo-src-${PV}.tar.gz -> ${P}.tar.gz
+"
 S="${WORKDIR}/${PN}-src-${PV}"
 
 LICENSE="Apache-2.0 BSD BSD-2 ISC MIT MPL-2.0"
