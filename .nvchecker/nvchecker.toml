@@ -140,7 +140,7 @@ prefix = "v"
 
 ["www-apps/forgejo"]
 source = "cmd"
-cmd = "curl -s --max-time 30 https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/latest | python3 -c \"import sys,json;print(json.load(sys.stdin)['tag_name'].lstrip('v'))\""
+cmd = "curl -s --max-time 30 -A 'overlay-nvchecker/1.0 (git.canutethegreat.com overlay watch)' https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/latest | python3 -c \"import sys,json;print(json.load(sys.stdin)['tag_name'].lstrip('v'))\""
 
 ["net-misc/plexmediaserver"]
 source = "cmd"
